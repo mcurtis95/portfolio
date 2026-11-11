@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew Curtis | GIS and Data Work Samples</title>
+<style>
+:root { --ink:#16202a; --muted:#56616b; --line:#d9dee3; --accent:#1f5f7a; --bg:#fbfbfa; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+header { background:#fff; border-bottom:1px solid var(--line); }
+.wrap { max-width: 980px; margin:0 auto; padding: 0 22px; }
+header .wrap { padding-top:34px; padding-bottom:26px; }
+h1 { margin:0; font-size: 2rem; }
+.sub { color:var(--muted); margin:4px 0 10px; }
+nav a { margin-right:16px; color:var(--accent); text-decoration:none; font-weight:600; font-size:.95rem; }
+section { padding: 36px 0 10px; border-bottom:1px solid var(--line); }
+h2 { font-size:1.45rem; margin:0 0 4px; }
+h3 { font-size:1.08rem; margin:26px 0 6px; }
+.lead { color:var(--muted); margin-top:0; }
+.note { font-size:.85rem; color:var(--muted); font-style:italic; }
+.memo { background:#fff; border:1px solid var(--line); padding:22px 26px; border-radius:6px; }
+.memo p { margin:.5em 0; }
+.memo .hd { font-size:.9rem; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:10px; }
+.tblwrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.86rem; background:#fff; }
+th, td { border:1px solid var(--line); padding:5px 7px; text-align:center; white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; white-space:normal; }
+thead th { background:#eef3f6; }
+.y2 { background:#fde3c8; font-weight:600; }
+.y1 { background:#eef6ea; }
+.na { color:#9aa3ab; }
+img { max-width:100%; border:1px solid var(--line); border-radius:4px; background:#fff; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+.grid2 figure, figure { margin:0 0 14px; }
+figcaption { font-size:.85rem; color:var(--muted); margin-top:4px; }
+ul.tight li { margin-bottom:4px; }
+code { background:#eef1f3; padding:1px 4px; border-radius:3px; font-size:.88em; }
+.lt th, .lt td { text-align:left; white-space:normal; }
+footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
+@media (max-width:700px) { .grid2 { grid-template-columns:1fr; } h1{font-size:1.6rem;} }
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>Matthew Curtis</h1>
+<p class="sub">GIS and Data Analyst · Python, ArcPy, and ArcGIS Pro automation · U.S. Navy veteran · Memphis, TN</p>
+<nav><a href="#rain">Storm response reporting</a><a href="#scoring">Risk scoring logic</a><a href="#extraction">Drainage plan extraction</a><a href="#maps">Map samples</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="rain">
+<h2>Storm response reporting</h2>
+<p class="lead">An automated pipeline I built turns National Weather Service flood warnings and NOAA MRMS radar rainfall into storm severity estimates, compares every rain gauge against NOAA Atlas 14 frequency curves, joins 311 flood complaints, and produces a leadership memo within days of a storm. Below is one event's output.</p>
+<p class="note">Adapted from a municipal client deliverable. Recipient names, street addresses, request numbers, and gauge locations have been removed or generalized. Rainfall values are as reported.</p>
+
+<h3>Leadership memo (excerpt)</h3>
+<div class="memo">
+<div class="hd"><b>TO:</b> City public works and engineering leadership &nbsp;·&nbsp; <b>FROM:</b> Stormwater program team &nbsp;·&nbsp; <b>SUBJECT:</b> Executive summary, rain event of June 22, 2026</div>
+<p><b>Summary of rain event.</b> Precipitation was evaluated at six operational rain gauges against NOAA Atlas 14 precipitation frequency standards. The highest total was 2.89 inches over 6 hours at Gauge C, reaching a 2-year average recurrence interval (ARI). Gauge E reached a 2-year ARI at the 30-minute duration and Gauge B at the 3-hour duration. All other operational gauges stayed at or below a 1-year ARI. One gauge was offline and flagged for QA.</p>
+<p><b>Observed impacts.</b> 94 flood-related service requests were submitted: 39 near 25 existing program project areas and 55 elsewhere. Several reported blocked inlets or channels. A cluster in one part of the city fell on drainage systems too small to be included in the basin studies, and two requests in that cluster reported flooding in structures, one described as new within the last six months.</p>
+<p><b>Recommended actions.</b> Targeted follow-up on the cluster: revisit the applicable basin models and assess whether local systems not captured in large-scale modeling warrant investigation. Review the newly reported structure flooding for a condition assessment, and investigate a structure-flooding report at a sensitive institution to determine whether it relates to system capacity.</p>
+<p><b>Key takeaway.</b> A moderate event with a short, very intense period; the most severe return interval was a 2-year storm. The program will proceed with the targeted follow-up above.</p>
+</div>
+
+<h3>Site-by-site: Atlas 14 recurrence interval of peak depth, by duration</h3>
+<div class="tblwrap"><table>
+<thead><tr><th>Rain gauge</th><th>15 min</th><th>30 min</th><th>1 hr</th><th>2 hr</th><th>3 hr</th><th>6 hr</th><th>12 hr</th><th>1 day</th><th>2 day</th></tr></thead>
+<tbody>
+<tr><td>Gauge A (program flow monitor)</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge B (USGS stream gauge)</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge C (USGS stream gauge)</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y2">2-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge D (USGS stream gauge)</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge E (program flow monitor)</td><td>&lt;1-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge F (USGS stream gauge)*</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td></tr>
+<tr><td>Airport (NOAA/NWS)</td><td class="na">n/a</td><td class="na">n/a</td><td>&lt;1-yr</td><td class="na">n/a</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td class="na">n/a</td><td>&lt;1-yr</td><td class="na">n/a</td></tr>
+</tbody></table></div>
+<p class="note">*Gauge offline or data failed QA. Orange = 2-year ARI, green = 1-year ARI.</p>
+
+<h3>Site-by-site: peak observed depth (inches)</h3>
+<div class="tblwrap"><table>
+<thead><tr><th>Rain gauge</th><th>15 min</th><th>30 min</th><th>1 hr</th><th>2 hr</th><th>3 hr</th><th>6 hr</th><th>12 hr</th><th>1 day</th><th>2 day</th></tr></thead>
+<tbody>
+<tr><td>Gauge A</td><td>0.76</td><td>1.18</td><td>1.54</td><td>1.63</td><td>1.76</td><td>2.28</td><td>2.48</td><td>2.48</td><td>2.48</td></tr>
+<tr><td>Gauge B</td><td>0.49</td><td>0.93</td><td>1.50</td><td>2.00</td><td>2.32</td><td>2.75</td><td>3.33</td><td>3.50</td><td>3.50</td></tr>
+<tr><td>Gauge C</td><td>0.70</td><td>1.20</td><td>1.71</td><td>1.95</td><td>2.21</td><td>2.89</td><td>3.40</td><td>3.53</td><td>3.53</td></tr>
+<tr><td>Gauge D</td><td>0.81</td><td>0.97</td><td>1.52</td><td>1.89</td><td>2.02</td><td>2.73</td><td>2.95</td><td>3.00</td><td>3.00</td></tr>
+<tr><td>Gauge E</td><td>0.59</td><td>1.37</td><td>1.43</td><td>1.63</td><td>1.73</td><td>2.19</td><td>2.23</td><td>2.23</td><td>2.23</td></tr>
+</tbody></table></div>
+
+<h3>How it works</h3>
+<ul class="tight">
+<li><b>Detect:</b> pulls NWS flood warnings and watches from the Iowa Environmental Mesonet archive and monitors live warnings; triggers when a warning covers more than 10% of the city.</li>
+<li><b>Measure:</b> downloads NOAA MRMS radar rainfall, clips it to the county, finds the true start and end of rain from hourly data, and computes zonal maximum rainfall for ~415 project areas.</li>
+<li><b>Classify:</b> compares depth by duration to NOAA Atlas 14 tables to assign a return interval, and checks gauges against radar.</li>
+<li><b>Report:</b> joins 311 flood requests to nearby project areas, flags unmatched tickets, and builds the memo, gauge tables, and maps.</li>
+<li><b>Built with:</b> Python, ArcPy, NumPy, ArcGIS Pro, AI-assisted development, with test and QA scripts at each stage.</li>
+</ul>
+</section>
+
+<section id="scoring">
+<h2>Risk scoring logic</h2>
+<p class="lead">A city-wide prioritization of aging culvert infrastructure, adopted by the client through a technical memorandum. Culverts were split into 34 analysis areas of about 20,000 linear feet each, then scored on consequence and likelihood of failure.</p>
+<figure><img src="img/scoring.png" alt="Score normalization in three stages: raw factor, capped z-score, weighted contribution"><figcaption>One factor (flood tickets per 1,000 linear feet) carried through all three stages for all 34 areas.</figcaption></figure>
+<h3>Scoring steps</h3>
+<ol class="tight">
+<li><b>Density:</b> counts become rates per 1,000 linear feet of culvert, so long and short areas compare fairly: <code>(count / length) x 1000</code>.</li>
+<li><b>Normalize:</b> each factor becomes a z-score using the sample standard deviation, capped at plus or minus 2.5 so one outlier cannot dominate: <code>clamp((x - mean) / sd, -2.5, +2.5)</code>. Asset age uses a percentile rank instead.</li>
+<li><b>Weight:</b> each normalized factor is multiplied by its weight from an editable weight table and summed into likelihood (LoF) and consequence (CoF) scores.</li>
+<li><b>Rate:</b> scores are ranked into 1 to 10 ratings and combined in a CoF x LoF matrix to set priority.</li>
+<li><b>Audit:</b> every intermediate value is stored on the area record, so any rating can be traced back to its inputs.</li>
+</ol>
+<p><b>Factors (8):</b> 311 cavity and flooding requests, asset age, buildings over culverts, road type above the culvert, sanitary sewer crossings, and related consequence measures. <b>Built with:</b> Python and ArcPy notebooks and one script per factor.</p>
+</section>
+
+<section id="extraction">
+<h2>Drainage master plan extraction</h2>
+<p class="lead">A Python pipeline that reads decades of drainage master plans (thousands of PDF pages, some scanned), pulls every recommended project into one structured register, and links each extracted value back to the exact source pages so a reviewer can verify it in one click.</p>
+<div class="tblwrap"><table class="lt">
+<thead><tr><th>Result</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Basin studies processed</td><td>14</td></tr>
+<tr><td>Recommended projects extracted</td><td>73</td></tr>
+<tr><td>Data fields per project</td><td>31 (problem, solution, risk, cost, BCR, priority, land needs)</td></tr>
+<tr><td>Evidence viewers generated</td><td>1,387 (one per field that needs proof, 19 per project)</td></tr>
+<tr><td>Construction costs located in the study text</td><td>54 of 73 projects</td></tr>
+<tr><td>Extracted costs checked against planning costs</td><td>20 confirmed matches, 34 flagged for human review</td></tr>
+<tr><td>Confidence rating assigned</td><td>12 High, 61 Medium</td></tr>
+</tbody></table></div>
+
+<h3>Register schema</h3>
+<div class="tblwrap"><table class="lt">
+<thead><tr><th>Group</th><th>Fields</th></tr></thead>
+<tbody>
+<tr><td>Identity</td><td style="white-space:normal">Project ID, basin, program ID and status, project name</td></tr>
+<tr><td>Problem</td><td style="white-space:normal">Problem type, problem description, primary streets, key intersections, flood frequency, drainage area (acres)</td></tr>
+<tr><td>Solution</td><td style="white-space:normal">Improvement type, proposed solution, recommended phase, figure reference</td></tr>
+<tr><td>Risk</td><td style="white-space:normal">Structures at risk (10-yr, 100-yr), structures removed from risk (10-yr, 100-yr)</td></tr>
+<tr><td>Cost and value</td><td style="white-space:normal">Planning cost, extracted cost, cost review flag, cost notes, benefit-cost ratio, priority</td></tr>
+<tr><td>Land and coordination</td><td style="white-space:normal">Acquisition required, easement, agency coordination</td></tr>
+<tr><td>Traceability</td><td style="white-space:normal">Source pages, evidence link for each field, confidence and confidence notes, last extraction date</td></tr>
+</tbody></table></div>
+
+<h3>How it works</h3>
+<ul class="tight">
+<li><b>Configure:</b> one config entry per basin study (volumes, page ranges, project ID patterns), so a new study is added without code changes.</li>
+<li><b>Read:</b> PyMuPDF text extraction, with an OCR prepass for scanned studies. Only pages tagged as relevant are rendered to images, which cut storage about 90%.</li>
+<li><b>Extract costs:</b> a dollar amount counts only if it sits on the same line as a project ID or within two lines of it, with a $50,000 floor to skip unit prices and line items.</li>
+<li><b>Extract narrative:</b> five passes for structures at risk, benefit-cost ratio, problem description, improvement type, proposed solution, priority, acquisition, easement, and coordination.</li>
+<li><b>Prove it:</b> every field gets a support folder with a ranked list of evidence pages (primary, secondary, context) and an HTML viewer that shows those pages beside the extracted text. Links are relative, so the whole output folder works on any drive.</li>
+<li><b>Review:</b> extracted costs are compared to planning costs and flagged when they differ, so human time goes only to the values that need it.</li>
+<li><b>Built with:</b> Python, PyMuPDF, openpyxl, JSON configs, AI-assisted development.</li>
+</ul>
+</section>
+
+<section id="maps">
+<h2>Map samples</h2>
+<p class="lead">Layouts produced in ArcGIS Pro. The first five come from a map set for a National Fish and Wildlife Foundation stream restoration grant application.</p>
+<div class="grid2">
+<figure><img src="img/imagery_1962.jpg" alt="1962 historical imagery"><figcaption>Historical imagery, 1962</figcaption></figure>
+<figure><img src="img/imagery_2018.jpg" alt="2018 imagery"><figcaption>Same frame, 2018</figcaption></figure>
+<figure><img src="img/wetlands.jpg" alt="Wetlands map"><figcaption>USFWS National Wetlands Inventory around the project area</figcaption></figure>
+<figure><img src="img/soils.jpg" alt="Soils map"><figcaption>Soil map units with acreage table on the layout</figcaption></figure>
+<figure><img src="img/project_map.jpg" alt="Project information map"><figcaption>Project segments labeled on aerial imagery</figcaption></figure>
+<figure><img src="img/streets.jpg" alt="City street classification map"><figcaption>City-wide street classification for the culvert risk analysis</figcaption></figure>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>curtis.matt022@gmail.com · (901) 359-7725 · <a href="https://www.linkedin.com/in/matthew-curtis-/">linkedin.com/in/matthew-curtis-</a></p>
+</section>
+</main>
+<footer class="wrap">Work samples adapted from client deliverables with identifying details removed. Code was designed and built with AI-assisted development.</footer>
+</body></html>
