@@ -49,7 +49,7 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <header><div class="wrap">
 <h1>Matthew Curtis</h1>
 <p class="sub">GIS and Data Analyst · Python, ArcPy, and ArcGIS Pro automation · Data traceability and QA · U.S. Navy veteran · Memphis, TN</p>
-<nav><a href="#rain">Storm response reporting</a><a href="#problem">Problem area evidence trail</a><a href="#condition">Photo condition rating</a><a href="#scoring">Risk scoring logic</a><a href="#extraction">Drainage plan extraction</a><a href="#maps">Map samples</a><a href="#contact">Contact</a></nav>
+<nav><a href="#rain">Storm response reporting</a><a href="#problem">Problem area evidence trail</a><a href="#condition">Photo condition rating</a><a href="#screening">Project screening</a><a href="#structures">Impacted structures</a><a href="#scoring">Risk scoring logic</a><a href="#extraction">Drainage plan extraction</a><a href="#other">Other work</a><a href="#maps">Map samples</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main class="wrap">
 
@@ -161,6 +161,11 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <li><b>Remaining useful life:</b> the structural score runs through the assessor's remaining-life fractions; non-restorable loss caps remaining life; record errors (for example, a material that differs from the asset table) are flagged and held out.</li>
 <li><b>Next stage:</b> an image classification dataset (split by structure so no site appears in both training and validation) to learn structure type and material first, while condition stays calculated from findings so every score remains explainable.</li>
 </ul>
+<h3>Related work on the same project</h3>
+<ul class="tight">
+<li><b>Age from historical aerials:</b> a written procedure for estimating installation era where construction dates are missing. Historical aerials back to about 1955 are georeferenced, and each area is drawn as a polygon named for the first aerial year it appears developed. Verified records, imagery-based estimates, photo condition and repair history are kept in separate fields so an estimate is never mistaken for a construction date.</li>
+<li><b>381-structure action review:</b> an offline review page with photo sheets (779 accepted still images for 317 structures) where reviewers set a recommended action and notes per structure, save automatically, and export only their edits for matching back to the asset table.</li>
+</ul>
 <h3>Results</h3>
 <div>
 <figure style="max-width:640px"><img src="img/grade_agreement.png" alt="Grade agreement matrix"><figcaption>Photo structural grade against the consultant's field grade for the same 380 structures. Photos tend to grade slightly better (mean difference -0.29).</figcaption></figure>
@@ -169,6 +174,35 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <figure><img src="img/rating_examples.jpg" alt="Two rated structures with their scores"><figcaption>Two rated structures. Each component equals its worst finding, and the maintenance index (0 best, 100 worst) weights the components present.</figcaption></figure>
 <p class="note">Rating passes are run by an AI model against the fixed rubric; a human reviewer is the independent check and approves each production release. Agreement statistics compare photo-based structural grades with the consultant's grades for the same structures.</p>
 <p><b>Built with:</b> Python, Pillow, YAML configs, HTML review pages, Colab for the classification baseline, AI-assisted development.</p>
+</section>
+
+<section id="screening">
+<h2>Project screening tool</h2>
+<p class="lead">An ArcGIS Pro script tool that screens every candidate capital project area on five yes/no criteria and writes a 0 to 5 score, with every supporting count stored on the record. One full run covered 405 project areas.</p>
+<figure><img src="img/psfilter_scores.png" alt="Score distribution and criteria counts for 405 project areas"><figcaption>One full run: score distribution and how many areas earned each point. The SOP reads 0 to 1 as lower priority, 2 to 3 as moderate and 4 to 5 as higher priority.</figcaption></figure>
+<h3>Scoring rule</h3>
+<p><code>score = flooding + declining condition + cost-benefit + critical infrastructure + arterial road</code>, one point each:</p>
+<ul class="tight">
+<li><b>Documented flooding:</b> at least one unique 311 flood date within 100 ft of the area.</li>
+<li><b>Declining condition:</b> oldest stormwater line in the area is 50 years or older.</li>
+<li><b>Cost-benefit:</b> value from the project master list is above 0 and under 75,000.</li>
+<li><b>Critical infrastructure:</b> a police station, library, hospital, fire station or community center parcel touches the area.</li>
+<li><b>Arterial road:</b> the area touches an arterial road.</li>
+</ul>
+<figure style="max-width:620px"><img src="img/psfilter_flowchart.png" alt="Tool workflow flowchart"><figcaption>Tool workflow: source caching, 311 counts, line asset age, sanitary sewer crossings (an illicit discharge risk indicator), critical infrastructure and bus routes, then a cursor-based table export. Edits run inside an edit session with rollback.</figcaption></figure>
+<p><b>Built with:</b> Python, ArcPy, ArcGIS Pro script tool, field dictionary and SOP, AI-assisted development.</p>
+</section>
+
+<section id="structures">
+<h2>Impacted structures tool</h2>
+<p class="lead">An ArcGIS Pro script tool that turns hydraulic model flood rasters into a count of affected buildings for each project area, so before and after design scenarios can be compared in structures, not just water depth.</p>
+<ul class="tight">
+<li><b>Method:</b> buildings are spatially joined to the maximum water-surface layer where depth is above zero, then <code>FFE_WSEL = finished floor elevation - max water surface elevation</code>; negative values mean water above the floor.</li>
+<li><b>Use:</b> run on 5 to 100-year existing and proposed rasters (depth, water surface and change) for a capital project, giving structure counts per storm for each scenario.</li>
+<li><b>Portable:</b> started as a ModelBuilder model in January 2026 and became a script tool in September 2026: accepts map layers or paths, writes to the current project's default geodatabase, validates required fields before running, and time-stamps outputs.</li>
+<li><b>Scope:</b> the hydraulic modeling was done by others; this tool is the measurement step that turns model output into impact counts.</li>
+</ul>
+<p><b>Built with:</b> Python, ArcPy, ArcGIS Pro toolbox, AI-assisted development.</p>
 </section>
 
 <section id="scoring">
@@ -224,6 +258,17 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <li><b>Review:</b> extracted costs are compared to planning costs and flagged when they differ, so human time goes only to the values that need it.</li>
 <li><b>Built with:</b> Python, PyMuPDF, openpyxl, JSON configs, AI-assisted development.</li>
 </ul>
+</section>
+
+<section id="other">
+<h2>Other work</h2>
+<ul class="tight">
+<li><b>Executive forecasting agent (pilot lead):</b> requirements and data source register for a Copilot-based agent that merges several executives' week-ahead forecasts into one Monday pre-read, with per-user mailbox privacy and a human approval step before anything is shared.</li>
+<li><b>Event attendance app:</b> forwarded calendar invitations are parsed by Power Automate into SharePoint lists, a Power App handles event-day check-in and walk-ins (RSVP is never treated as attendance), and Power BI reports invited, attended and guest counts over time.</li>
+<li><b>Meeting-to-process mapping:</b> meeting transcripts and agendas converted into a project lifecycle gap-analysis map showing current steps, variations, gaps and improvement opportunities.</li>
+<li><b>Storm reporting templates:</b> a reusable executive memo and report template so each new event goes from analysis to a director-ready summary in the same format.</li>
+</ul>
+<p><b>Tools:</b> Microsoft Copilot agents, Power Automate, Power Apps, SharePoint, Power BI.</p>
 </section>
 
 <section id="maps">
