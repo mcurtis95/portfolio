@@ -67,6 +67,9 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <p><b>Key takeaway.</b> A moderate event with a short, very intense period; the most severe return interval was a 2-year storm. The program will proceed with the targeted follow-up above.</p>
 </div>
 
+<h3>Event map</h3>
+<figure><img src="img/storm_map.jpg" alt="Radar rainfall total with 311 complaints and rain gauges"><figcaption>Radar rainfall total for one event, with 311 complaints near project areas (red), complaints elsewhere (yellow), project areas that intersect complaints (green) and rain gauges (blue). Gauge and project names removed.</figcaption></figure>
+
 <h3>Site-by-site: Atlas 14 recurrence interval of peak depth, by duration</h3>
 <div class="tblwrap"><table>
 <thead><tr><th>Rain gauge</th><th>15 min</th><th>30 min</th><th>1 hr</th><th>2 hr</th><th>3 hr</th><th>6 hr</th><th>12 hr</th><th>1 day</th><th>2 day</th></tr></thead>
@@ -115,6 +118,7 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <section id="problem">
 <h2>Problem area evidence trail</h2>
 <p class="lead">For a capital program, each flooding "problem area" needs a polygon that someone can defend later. I drew and documented 34 problem areas in one watershed and built the evidence trail behind every boundary, tying each one to the exact pages, exhibits and water-surface tables in a 2006 drainage study.</p>
+<figure><img src="img/evidence_trail.png" alt="Evidence trail from legacy study to GIS record"></figure>
 <div class="stats">
 <div><b>34</b><small>problem areas drawn and documented</small></div>
 <div><b>~180</b><small>source pages indexed to areas</small></div>
@@ -130,6 +134,12 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <li><b>Flood impact mapping:</b> a building layer flagging structures the study shows as flooded, joined to parcels for addresses, with study base elevations checked against current data (under one foot difference). Damage estimates wait on water-surface elevations, which are extracted from the study's tables.</li>
 <li><b>Boundary rationale:</b> each boundary explains what was included and why (311 complaints, drainage system extent, study exhibits), and is recorded in narrated GIS walkthroughs so the method can become a standard for future areas.</li>
 </ul>
+<h3>Example boundaries</h3>
+<div class="grid2">
+<figure><img src="img/pa1_nodes.jpg" alt="Problem area 1 boundary with model nodes"><figcaption>Problem area 1: the drawn boundary (cyan) over the study's flood extent, with structures the study shows as flooded (red), 311 points, and 2006 model nodes flagged at the 10-yr and 25-yr storms.</figcaption></figure>
+<figure><img src="img/pa2_nodes.jpg" alt="Problem area 2 boundary with model nodes"><figcaption>Problem area 2: boundary extended along the storm system (red lines) toward a downstream flooding area, with study nodes flagged at the 2-yr storm placed by alignment station.</figcaption></figure>
+</div>
+<p class="note">Street names and area IDs were removed.</p>
 <p><b>Built with:</b> ArcGIS Pro, Excel, PDF extraction, AI-assisted development.</p>
 </section>
 
@@ -151,18 +161,12 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <li><b>Remaining useful life:</b> the structural score runs through the assessor's remaining-life fractions; non-restorable loss caps remaining life; record errors (for example, a material that differs from the asset table) are flagged and held out.</li>
 <li><b>Next stage:</b> an image classification dataset (split by structure so no site appears in both training and validation) to learn structure type and material first, while condition stays calculated from findings so every score remains explainable.</li>
 </ul>
-<h3>Coverage by structure type (excerpt)</h3>
-<div class="tblwrap"><table>
-<thead><tr><th>Structure type</th><th>With photos</th><th>Rated</th><th>Life estimate possible</th><th>% of rated</th></tr></thead>
-<tbody>
-<tr><td>Box culvert</td><td>43</td><td>43</td><td>39</td><td>98%</td></tr>
-<tr><td>Manhole</td><td>141</td><td>53</td><td>45</td><td>94%</td></tr>
-<tr><td>Headwall</td><td>189</td><td>52</td><td>43</td><td>92%</td></tr>
-<tr><td>Flat top catch basin</td><td>162</td><td>55</td><td>40</td><td>89%</td></tr>
-<tr><td>Plain pipe end</td><td>360</td><td>59</td><td>50</td><td>85%</td></tr>
-<tr><td>Catch basin</td><td>384</td><td>61</td><td>48</td><td>82%</td></tr>
-<tr><td>Ditch intersection</td><td>220</td><td>82</td><td>30</td><td>43%</td></tr>
-</tbody></table></div>
+<h3>Results</h3>
+<div>
+<figure style="max-width:640px"><img src="img/grade_agreement.png" alt="Grade agreement matrix"><figcaption>Photo structural grade against the consultant's field grade for the same 380 structures. Photos tend to grade slightly better (mean difference -0.29).</figcaption></figure>
+<figure style="max-width:760px"><img src="img/coverage.png" alt="Remaining-life coverage by structure type"><figcaption>Share of rated structures, by type, whose photos support a remaining-life estimate.</figcaption></figure>
+</div>
+<figure><img src="img/rating_examples.jpg" alt="Two rated structures with their scores"><figcaption>Two rated structures. Each component equals its worst finding, and the maintenance index (0 best, 100 worst) weights the components present.</figcaption></figure>
 <p class="note">Rating passes are run by an AI model against the fixed rubric; a human reviewer is the independent check and approves each production release. Agreement statistics compare photo-based structural grades with the consultant's grades for the same structures.</p>
 <p><b>Built with:</b> Python, Pillow, YAML configs, HTML review pages, Colab for the classification baseline, AI-assisted development.</p>
 </section>
