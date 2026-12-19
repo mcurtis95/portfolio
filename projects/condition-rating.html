@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo condition rating | Matthew Curtis</title>
+<link rel="stylesheet" href="../css/site.css"></head>
+<body>
+<header><div class="wrap">
+<h1><a href="../index.html" style="color:inherit;text-decoration:none">Matthew Curtis</a></h1>
+<p class="sub">GIS and Data Analyst · Python, ArcPy, and ArcGIS Pro automation · Data traceability and QA · U.S. Navy veteran · Memphis, TN</p>
+<nav><a href="../projects/storm-response.html">Storm response</a><a href="../projects/problem-areas.html">Problem areas</a><a href="../projects/condition-rating.html">Condition rating</a><a href="../projects/prioritization.html">Prioritization</a><a href="../projects/document-extraction.html">Document extraction</a><a href="../projects/maps.html">Maps</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb" style="margin-top:22px"><a href="../index.html">All projects</a></p>
+<h2 style="font-size:1.8rem;margin:0">Photo condition rating</h2>
+<p class="lead">A versioned, auditable photo rating system for drainage structures that feeds remaining-life estimates.</p>
+<div class="glance"><div><b>Role</b>Designed rubric, pipeline and analysis</div><div><b>Context</b>Second stormwater client</div><div><b>Stack</b>Python, YAML, HTML review pages, Colab</div><div><b>Outcome</b>2,087 structures audited; 81% within one grade</div></div>
+<section id="condition">
+<p class="lead">For a second stormwater client, I built a versioned, auditable system that rates the structural condition of drainage structures from field photos, compares the results with the consultant's existing grades, and feeds remaining-useful-life estimates.</p>
+<div class="stats">
+<div><b>2,087</b><small>structures in the release audit</small></div>
+<div><b>380</b><small>structures paired with consultant grades</small></div>
+<div><b>81%</b><small>within one grade of the consultant</small></div>
+<div><b>0.37</b><small>weighted kappa (95% CI 0.27 to 0.46)</small></div>
+</div>
+<h3>How it works</h3>
+<ul class="tight">
+<li><b>Rubric as data:</b> every level of every component (structural, obstruction, surroundings, hardware) has a definition, "counts as" and "does not count as" list, and numbered rules. A component must equal its worst recorded finding, and the scripts reject any rating that breaks this.</li>
+<li><b>Blind, repeatable runs:</b> sampled sites get neutral codes; pass 1 rates every site, pass 2 re-rates a 30% sample plus all low-confidence sites; each pass is hashed before the answer key opens. Disagreements are settled by citing a definition.</li>
+<li><b>Release pipeline:</b> dev, QA and production stages with a manifest of rubric version, approver and file hashes. Production refuses a rubric still in development.</li>
+<li><b>Coverage register:</b> for each structure type, how many have photos, are rated, and can support a useful-life estimate. A top-only view of an enclosed structure is marked "no interior" and kept out of the age estimate instead of guessed.</li>
+<li><b>Remaining useful life:</b> the structural score runs through the assessor's remaining-life fractions; non-restorable loss caps remaining life; record errors (for example, a material that differs from the asset table) are flagged and held out.</li>
+<li><b>Next stage:</b> an image classification dataset (split by structure so no site appears in both training and validation) to learn structure type and material first, while condition stays calculated from findings so every score remains explainable.</li>
+</ul>
+<h3>Related work on the same project</h3>
+<ul class="tight">
+<li><b>Age from historical aerials:</b> a written procedure for estimating installation era where construction dates are missing. Historical aerials back to about 1955 are georeferenced, and each area is drawn as a polygon named for the first aerial year it appears developed. Verified records, imagery-based estimates, photo condition and repair history are kept in separate fields so an estimate is never mistaken for a construction date.</li>
+<li><b>381-structure action review:</b> an offline review page with photo sheets (779 accepted still images for 317 structures) where reviewers set a recommended action and notes per structure, save automatically, and export only their edits for matching back to the asset table.</li>
+</ul>
+<h3>Results</h3>
+<div>
+<figure style="max-width:640px"><img src="../img/grade_agreement.png" alt="Grade agreement matrix"><figcaption>Photo structural grade against the consultant's field grade for the same 380 structures. Photos tend to grade slightly better (mean difference -0.29).</figcaption></figure>
+<figure style="max-width:760px"><img src="../img/coverage.png" alt="Remaining-life coverage by structure type"><figcaption>Share of rated structures, by type, whose photos support a remaining-life estimate.</figcaption></figure>
+</div>
+<figure style="max-width:760px"><img src="../img/rul_compare.png" alt="Age-based vs condition-based remaining life"><figcaption>For 958 structures with both estimates, age alone puts the median at 1 year of remaining life and 404 past their assumed life; applying the condition grade gives a median of about 49 years. This is why condition evidence matters before planning replacements.</figcaption></figure>
+<figure style="max-width:760px"><img src="../img/findings_top.png" alt="Most recorded findings"><figcaption>Most common findings across rated structures. Rust on cast iron hardware is recorded as an age cue but scores zero under the rubric.</figcaption></figure>
+<figure><img src="../img/rating_examples.jpg" alt="Two rated structures with their scores"><figcaption>Two rated structures. Each component equals its worst finding, and the maintenance index (0 best, 100 worst) weights the components present.</figcaption></figure>
+<p class="note">Rating passes are run by an AI model against the fixed rubric; a human reviewer is the independent check and approves each production release. Agreement statistics compare photo-based structural grades with the consultant's grades for the same structures.</p>
+<p><b>Built with:</b> Python, Pillow, YAML configs, HTML review pages, Colab for the classification baseline, AI-assisted development.</p>
+</section>
+<div class="pager"><a href="problem-areas.html">&larr; Problem area evidence trail</a><a href="prioritization.html">Prioritization tools &rarr;</a></div>
+</main>
+<footer class="wrap">Work samples adapted from client deliverables with identifying details removed. Code was designed and built with AI-assisted development.</footer>
+</body></html>

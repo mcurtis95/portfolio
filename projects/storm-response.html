@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm response reporting | Matthew Curtis</title>
+<link rel="stylesheet" href="../css/site.css"></head>
+<body>
+<header><div class="wrap">
+<h1><a href="../index.html" style="color:inherit;text-decoration:none">Matthew Curtis</a></h1>
+<p class="sub">GIS and Data Analyst · Python, ArcPy, and ArcGIS Pro automation · Data traceability and QA · U.S. Navy veteran · Memphis, TN</p>
+<nav><a href="../projects/storm-response.html">Storm response</a><a href="../projects/problem-areas.html">Problem areas</a><a href="../projects/condition-rating.html">Condition rating</a><a href="../projects/prioritization.html">Prioritization</a><a href="../projects/document-extraction.html">Document extraction</a><a href="../projects/maps.html">Maps</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb" style="margin-top:22px"><a href="../index.html">All projects</a></p>
+<h2 style="font-size:1.8rem;margin:0">Storm response reporting</h2>
+<p class="lead">Radar rainfall, gauge verification and 311 complaints turned into a leadership memo within days of a storm.</p>
+<div class="glance"><div><b>Role</b>Built and operate the pipeline</div><div><b>Context</b>Municipal stormwater program</div><div><b>Stack</b>Python, ArcPy, NOAA MRMS, Atlas 14, USGS</div><div><b>Outcome</b>Three live storm events, each to a directors memo</div></div>
+<section id="rain">
+<p class="lead">An automated pipeline I built turns National Weather Service flood warnings and NOAA MRMS radar rainfall into storm severity estimates, compares every rain gauge against NOAA Atlas 14 frequency curves, joins 311 flood complaints, and produces a leadership memo within days of a storm. It ran in production for three storm events between October and December 2026, each feeding a memo to city public works and engineering directors. Below is one event's output.</p>
+<p class="note">Adapted from a municipal client deliverable. Recipient names, street addresses, request numbers, and gauge locations have been removed or generalized. Rainfall values are as reported.</p>
+
+<h3>Leadership memo (excerpt)</h3>
+<div class="memo">
+<div class="hd"><b>TO:</b> City public works and engineering leadership &nbsp;·&nbsp; <b>FROM:</b> Stormwater program team &nbsp;·&nbsp; <b>SUBJECT:</b> Executive summary, rain event of June 22, 2026</div>
+<p><b>Summary of rain event.</b> Precipitation was evaluated at six operational rain gauges against NOAA Atlas 14 precipitation frequency standards. The highest total was 2.89 inches over 6 hours at Gauge C, reaching a 2-year average recurrence interval (ARI). Gauge E reached a 2-year ARI at the 30-minute duration and Gauge B at the 3-hour duration. All other operational gauges stayed at or below a 1-year ARI. One gauge was offline and flagged for QA.</p>
+<p><b>Observed impacts.</b> 94 flood-related service requests were submitted: 39 near 25 existing program project areas and 55 elsewhere. Several reported blocked inlets or channels. A cluster in one part of the city fell on drainage systems too small to be included in the basin studies, and two requests in that cluster reported flooding in structures, one described as new within the last six months.</p>
+<p><b>Recommended actions.</b> Targeted follow-up on the cluster: revisit the applicable basin models and assess whether local systems not captured in large-scale modeling warrant investigation. Review the newly reported structure flooding for a condition assessment, and investigate a structure-flooding report at a sensitive institution to determine whether it relates to system capacity.</p>
+<p><b>Key takeaway.</b> A moderate event with a short, very intense period; the most severe return interval was a 2-year storm. The program will proceed with the targeted follow-up above.</p>
+</div>
+
+<h3>Event map</h3>
+<figure><img src="../img/storm_map.jpg" alt="Radar rainfall total with 311 complaints and rain gauges"><figcaption>Radar rainfall total for one event, with 311 complaints near project areas (red), complaints elsewhere (yellow), project areas that intersect complaints (green) and rain gauges (blue). Gauge and project names removed.</figcaption></figure>
+
+<h3>Site-by-site: Atlas 14 recurrence interval of peak depth, by duration</h3>
+<div class="tblwrap"><table>
+<thead><tr><th>Rain gauge</th><th>15 min</th><th>30 min</th><th>1 hr</th><th>2 hr</th><th>3 hr</th><th>6 hr</th><th>12 hr</th><th>1 day</th><th>2 day</th></tr></thead>
+<tbody>
+<tr><td>Gauge A (program flow monitor)</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge B (USGS stream gauge)</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge C (USGS stream gauge)</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y2">2-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge D (USGS stream gauge)</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge E (program flow monitor)</td><td>&lt;1-yr</td><td class="y2">2-yr</td><td class="y1">1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td>&lt;1-yr</td></tr>
+<tr><td>Gauge F (USGS stream gauge)*</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td><td class="na">n/a</td></tr>
+<tr><td>Airport (NOAA/NWS)</td><td class="na">n/a</td><td class="na">n/a</td><td>&lt;1-yr</td><td class="na">n/a</td><td>&lt;1-yr</td><td>&lt;1-yr</td><td class="na">n/a</td><td>&lt;1-yr</td><td class="na">n/a</td></tr>
+</tbody></table></div>
+<p class="note">*Gauge offline or data failed QA. Orange = 2-year ARI, green = 1-year ARI.</p>
+
+<h3>Site-by-site: peak observed depth (inches)</h3>
+<div class="tblwrap"><table>
+<thead><tr><th>Rain gauge</th><th>15 min</th><th>30 min</th><th>1 hr</th><th>2 hr</th><th>3 hr</th><th>6 hr</th><th>12 hr</th><th>1 day</th><th>2 day</th></tr></thead>
+<tbody>
+<tr><td>Gauge A</td><td>0.76</td><td>1.18</td><td>1.54</td><td>1.63</td><td>1.76</td><td>2.28</td><td>2.48</td><td>2.48</td><td>2.48</td></tr>
+<tr><td>Gauge B</td><td>0.49</td><td>0.93</td><td>1.50</td><td>2.00</td><td>2.32</td><td>2.75</td><td>3.33</td><td>3.50</td><td>3.50</td></tr>
+<tr><td>Gauge C</td><td>0.70</td><td>1.20</td><td>1.71</td><td>1.95</td><td>2.21</td><td>2.89</td><td>3.40</td><td>3.53</td><td>3.53</td></tr>
+<tr><td>Gauge D</td><td>0.81</td><td>0.97</td><td>1.52</td><td>1.89</td><td>2.02</td><td>2.73</td><td>2.95</td><td>3.00</td><td>3.00</td></tr>
+<tr><td>Gauge E</td><td>0.59</td><td>1.37</td><td>1.43</td><td>1.63</td><td>1.73</td><td>2.19</td><td>2.23</td><td>2.23</td><td>2.23</td></tr>
+</tbody></table></div>
+
+<h3>How it works</h3>
+<ul class="tight">
+<li><b>Detect:</b> pulls NWS flood warnings and watches from the Iowa Environmental Mesonet archive and monitors live warnings; triggers when a warning covers more than 10% of the city.</li>
+<li><b>Measure:</b> downloads NOAA MRMS radar rainfall, clips it to the county, finds the true start and end of rain from hourly data, and computes zonal maximum rainfall for ~415 project areas.</li>
+<li><b>Classify:</b> compares depth by duration to NOAA Atlas 14 tables to assign a return interval, and checks gauges against radar.</li>
+<li><b>Report:</b> joins 311 flood requests to nearby project areas, flags unmatched tickets, and builds the memo, gauge tables, and maps.</li>
+<li><b>Verify:</b> checks radar against USGS gauges, testing time shifts of up to three hours and keeping the alignment with the lowest error before results are accepted.</li>
+<li><b>Built with:</b> Python, ArcPy, NumPy, ArcGIS Pro, AI-assisted development, with test and QA scripts at each stage.</li>
+</ul>
+
+<h3>Verification against gauges</h3>
+<figure><img src="../img/gauge_check.png" alt="Hourly radar rainfall vs USGS gauge rainfall at four gauges"><figcaption>Hourly radar (MRMS) and USGS gauge rainfall at four gauges for one November event. The verification step tests time shifts of up to three hours and keeps the alignment with the lowest error; here the best shift was zero at every gauge.</figcaption></figure>
+
+<h3>Next stage: alert-triggered monitoring (design)</h3>
+<p>I wrote a design to start the pipeline from official NWS Flood Advisory, Flood Warning and Flash Flood Warning polygons instead of a manual check. The alert opens the event; observed rainfall still decides when it ends.</p>
+<div class="flow"><span class="st">Idle</span><span class="ar">&rarr;</span><span class="st">Candidate</span><span class="ar">&rarr;</span><span class="st">Active</span><span class="ar">&rarr;</span><span class="st">Quiet watch</span><span class="ar">&rarr;</span><span class="st">Closed</span><span class="ar">&rarr;</span><span class="st">Processing</span></div>
+<ul class="tight">
+<li><b>Qualify by area, not a point:</b> each alert polygon is intersected with the city boundary. It qualifies on a minimum overlap area plus either percent of the alert inside the city or percent of the city covered, or on any overlap with a priority drainage area.</li>
+<li><b>Track the chain:</b> updates, extensions, upgrades and cancellations attach to the open event instead of creating new ones. Alerts with no usable geometry become review candidates rather than silent misses.</li>
+<li><b>Close on observed data:</b> radar and gauge dry-period rules (six dry hours) set the final analysis window; 311 tickets are pulled only after the window is stable.</li>
+</ul>
+</section>
+<div class="pager"><span></span><a href="problem-areas.html">Problem area evidence trail &rarr;</a></div>
+</main>
+<footer class="wrap">Work samples adapted from client deliverables with identifying details removed. Code was designed and built with AI-assisted development.</footer>
+</body></html>

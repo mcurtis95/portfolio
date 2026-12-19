@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem area evidence trail | Matthew Curtis</title>
+<link rel="stylesheet" href="../css/site.css"></head>
+<body>
+<header><div class="wrap">
+<h1><a href="../index.html" style="color:inherit;text-decoration:none">Matthew Curtis</a></h1>
+<p class="sub">GIS and Data Analyst · Python, ArcPy, and ArcGIS Pro automation · Data traceability and QA · U.S. Navy veteran · Memphis, TN</p>
+<nav><a href="../projects/storm-response.html">Storm response</a><a href="../projects/problem-areas.html">Problem areas</a><a href="../projects/condition-rating.html">Condition rating</a><a href="../projects/prioritization.html">Prioritization</a><a href="../projects/document-extraction.html">Document extraction</a><a href="../projects/maps.html">Maps</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb" style="margin-top:22px"><a href="../index.html">All projects</a></p>
+<h2 style="font-size:1.8rem;margin:0">Problem area evidence trail</h2>
+<p class="lead">34 flooding problem areas, each boundary tied to pages, exhibits and water-surface tables in a 2006 study.</p>
+<div class="glance"><div><b>Role</b>Drew and documented all 34 areas</div><div><b>Context</b>Municipal capital program</div><div><b>Stack</b>ArcGIS Pro, Excel, PDF extraction</div><div><b>Outcome</b>42 concerns traced page by page to a legacy study</div></div>
+<section id="problem">
+<p class="lead">For a capital program, each flooding "problem area" needs a polygon that someone can defend later. I drew and documented 34 problem areas in one watershed and built the evidence trail behind every boundary, tying each one to the exact pages, exhibits and water-surface tables in a 2006 drainage study.</p>
+<figure><img src="../img/evidence_trail.png" alt="Evidence trail from legacy study to GIS record"></figure>
+<div class="stats">
+<div><b>34</b><small>problem areas drawn and documented</small></div>
+<div><b>~180</b><small>source pages indexed to areas</small></div>
+<div><b>~460</b><small>concern-to-exhibit evidence links</small></div>
+<div><b>47</b><small>map exhibits linked page by page</small></div>
+</div>
+<h3>What I built</h3>
+<ul class="tight">
+<li><b>Evidence repository:</b> a 24-sheet workbook with a source register, page-level evidence index, supporting measurements, scenario register, field and unit crosswalks, a data-gap log and an extraction queue, so every value has a source and every gap is visible.</li>
+<li><b>GIS load table:</b> problem area polygons and flooding concerns in the program schema (problem type, trigger source, priority reason, engineering comment), with domains and a <b>traceability test</b> sheet that checks each record back to its evidence.</li>
+<li><b>Evidence package per area:</b> a PDF for each of the 34 areas collecting its study pages, exhibits and rationale, revised three times as boundaries were refined.</li>
+<li><b>Exhibit rules:</b> existing-condition exhibits are used for baseline flooding counts only after the storm interval is confirmed; alignment exhibits for drainage context; improved-condition exhibits for residual-impact comparison.</li>
+<li><b>Flood impact mapping:</b> a building layer flagging structures the study shows as flooded, joined to parcels for addresses, with study base elevations checked against current data (under one foot difference). Damage estimates wait on water-surface elevations, which are extracted from the study's tables.</li>
+<li><b>Boundary rationale:</b> each boundary explains what was included and why (311 complaints, drainage system extent, study exhibits), and is recorded in narrated GIS walkthroughs so the method can become a standard for future areas.</li>
+</ul>
+<figure><img src="../img/pa_concerns.png" alt="Flooding concerns by cause and type"><figcaption>Flooding concerns in the GIS load table by cause tag and by what is affected. Every concern currently comes from the 2006 study as its origin; 311, CCTV and flow-monitoring evidence fields are tracked separately.</figcaption></figure>
+<h3>Example boundaries</h3>
+<div class="grid2">
+<figure><img src="../img/pa1_nodes.jpg" alt="Problem area 1 boundary with model nodes"><figcaption>Problem area 1: the drawn boundary (cyan) over the study's flood extent, with structures the study shows as flooded (red), 311 points, and 2006 model nodes flagged at the 10-yr and 25-yr storms.</figcaption></figure>
+<figure><img src="../img/pa2_nodes.jpg" alt="Problem area 2 boundary with model nodes"><figcaption>Problem area 2: boundary extended along the storm system (red lines) toward a downstream flooding area, with study nodes flagged at the 2-yr storm placed by alignment station.</figcaption></figure>
+</div>
+<p class="note">Street names and area IDs were removed.</p>
+<p><b>Built with:</b> ArcGIS Pro, Excel, PDF extraction, AI-assisted development.</p>
+</section>
+<div class="pager"><a href="storm-response.html">&larr; Storm response reporting</a><a href="condition-rating.html">Photo condition rating &rarr;</a></div>
+</main>
+<footer class="wrap">Work samples adapted from client deliverables with identifying details removed. Code was designed and built with AI-assisted development.</footer>
+</body></html>

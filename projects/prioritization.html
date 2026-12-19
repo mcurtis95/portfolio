@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prioritization tools | Matthew Curtis</title>
+<link rel="stylesheet" href="../css/site.css"></head>
+<body>
+<header><div class="wrap">
+<h1><a href="../index.html" style="color:inherit;text-decoration:none">Matthew Curtis</a></h1>
+<p class="sub">GIS and Data Analyst · Python, ArcPy, and ArcGIS Pro automation · Data traceability and QA · U.S. Navy veteran · Memphis, TN</p>
+<nav><a href="../projects/storm-response.html">Storm response</a><a href="../projects/problem-areas.html">Problem areas</a><a href="../projects/condition-rating.html">Condition rating</a><a href="../projects/prioritization.html">Prioritization</a><a href="../projects/document-extraction.html">Document extraction</a><a href="../projects/maps.html">Maps</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb" style="margin-top:22px"><a href="../index.html">All projects</a></p>
+<h2 style="font-size:1.8rem;margin:0">Prioritization tools</h2>
+<p class="lead">Three GIS tools that rank capital needs: project screening, culvert risk scoring and impacted-structure counts.</p>
+<div class="glance"><div><b>Role</b>Built the scoring tools</div><div><b>Context</b>Municipal capital program</div><div><b>Stack</b>Python, ArcPy, ArcGIS Pro toolboxes</div><div><b>Outcome</b>405 areas screened; 34 culvert areas rated</div></div>
+<section id="screening">
+<h2>Project screening tool</h2>
+<p class="lead">An ArcGIS Pro script tool that screens every candidate capital project area on five yes/no criteria and writes a 0 to 5 score, with every supporting count stored on the record. One full run covered 405 project areas.</p>
+<figure><img src="../img/psfilter_scores.png" alt="Score distribution and criteria counts for 405 project areas"><figcaption>One full run: score distribution and how many areas earned each point. The SOP reads 0 to 1 as lower priority, 2 to 3 as moderate and 4 to 5 as higher priority.</figcaption></figure>
+<h3>Scoring rule</h3>
+<p><code>score = flooding + declining condition + cost-benefit + critical infrastructure + arterial road</code>, one point each:</p>
+<ul class="tight">
+<li><b>Documented flooding:</b> at least one unique 311 flood date within 100 ft of the area.</li>
+<li><b>Declining condition:</b> oldest stormwater line in the area is 50 years or older.</li>
+<li><b>Cost-benefit:</b> value from the project master list is above 0 and under 75,000.</li>
+<li><b>Critical infrastructure:</b> a police station, library, hospital, fire station or community center parcel touches the area.</li>
+<li><b>Arterial road:</b> the area touches an arterial road.</li>
+</ul>
+<figure style="max-width:620px"><img src="../img/psfilter_flowchart.png" alt="Tool workflow flowchart"><figcaption>Tool workflow: source caching, 311 counts, line asset age, sanitary sewer crossings (an illicit discharge risk indicator), critical infrastructure and bus routes, then a cursor-based table export. Edits run inside an edit session with rollback.</figcaption></figure>
+<p><b>Built with:</b> Python, ArcPy, ArcGIS Pro script tool, field dictionary and SOP, AI-assisted development.</p>
+</section>
+<section id="structures">
+<h2>Impacted structures tool</h2>
+<p class="lead">An ArcGIS Pro script tool that turns hydraulic model flood rasters into a count of affected buildings for each project area, so before and after design scenarios can be compared in structures, not just water depth.</p>
+<ul class="tight">
+<li><b>Method:</b> buildings are spatially joined to the maximum water-surface layer where depth is above zero, then <code>FFE_WSEL = finished floor elevation - max water surface elevation</code>; negative values mean water above the floor.</li>
+<li><b>Use:</b> run on 5 to 100-year existing and proposed rasters (depth, water surface and change) for a capital project, giving structure counts per storm for each scenario.</li>
+<li><b>Portable:</b> started as a ModelBuilder model in January 2026 and became a script tool in September 2026: accepts map layers or paths, writes to the current project's default geodatabase, validates required fields before running, and time-stamps outputs.</li>
+<li><b>Scope:</b> the hydraulic modeling was done by others; this tool is the measurement step that turns model output into impact counts.</li>
+</ul>
+<p><b>Built with:</b> Python, ArcPy, ArcGIS Pro toolbox, AI-assisted development.</p>
+</section>
+<section id="scoring">
+<h2>Risk scoring logic</h2>
+<p class="lead">A city-wide prioritization of aging culvert infrastructure, adopted by the client through a technical memorandum. Culverts were split into 34 analysis areas of about 20,000 linear feet each, then scored on consequence and likelihood of failure.</p>
+<figure><img src="../img/scoring.png" alt="Score normalization in three stages: raw factor, capped z-score, weighted contribution"><figcaption>One factor (flood tickets per 1,000 linear feet) carried through all three stages for all 34 areas.</figcaption></figure>
+<figure style="max-width:700px"><img src="../img/culvert_matrix.png" alt="34 areas on the CoF x LoF matrix"><figcaption>All 34 analysis areas placed by their consequence and likelihood ratings on the priority matrix used to set final priority.</figcaption></figure>
+<h3>Scoring steps</h3>
+<ol class="tight">
+<li><b>Density:</b> counts become rates per 1,000 linear feet of culvert, so long and short areas compare fairly: <code>(count / length) x 1000</code>.</li>
+<li><b>Normalize:</b> each factor becomes a z-score using the sample standard deviation, capped at plus or minus 2.5 so one outlier cannot dominate: <code>clamp((x - mean) / sd, -2.5, +2.5)</code>. Asset age uses a percentile rank instead.</li>
+<li><b>Weight:</b> each normalized factor is multiplied by its weight from an editable weight table and summed into likelihood (LoF) and consequence (CoF) scores.</li>
+<li><b>Rate:</b> scores are ranked into 1 to 10 ratings and combined in a CoF x LoF matrix to set priority.</li>
+<li><b>Audit:</b> every intermediate value is stored on the area record, so any rating can be traced back to its inputs.</li>
+</ol>
+<p><b>Factors (8):</b> 311 cavity and flooding requests, asset age, buildings over culverts, road type above the culvert, sanitary sewer crossings, and related consequence measures. <b>Built with:</b> Python and ArcPy notebooks and one script per factor.</p>
+</section>
+<div class="pager"><a href="condition-rating.html">&larr; Photo condition rating</a><a href="document-extraction.html">Drainage master plan extraction &rarr;</a></div>
+</main>
+<footer class="wrap">Work samples adapted from client deliverables with identifying details removed. Code was designed and built with AI-assisted development.</footer>
+</body></html>
