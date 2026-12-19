@@ -105,6 +105,9 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <li><b>Built with:</b> Python, ArcPy, NumPy, ArcGIS Pro, AI-assisted development, with test and QA scripts at each stage.</li>
 </ul>
 
+<h3>Verification against gauges</h3>
+<figure><img src="img/gauge_check.png" alt="Hourly radar rainfall vs USGS gauge rainfall at four gauges"><figcaption>Hourly radar (MRMS) and USGS gauge rainfall at four gauges for one November event. The verification step tests time shifts of up to three hours and keeps the alignment with the lowest error; here the best shift was zero at every gauge.</figcaption></figure>
+
 <h3>Next stage: alert-triggered monitoring (design)</h3>
 <p>I wrote a design to start the pipeline from official NWS Flood Advisory, Flood Warning and Flash Flood Warning polygons instead of a manual check. The alert opens the event; observed rainfall still decides when it ends.</p>
 <div class="flow"><span class="st">Idle</span><span class="ar">&rarr;</span><span class="st">Candidate</span><span class="ar">&rarr;</span><span class="st">Active</span><span class="ar">&rarr;</span><span class="st">Quiet watch</span><span class="ar">&rarr;</span><span class="st">Closed</span><span class="ar">&rarr;</span><span class="st">Processing</span></div>
@@ -134,6 +137,7 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <li><b>Flood impact mapping:</b> a building layer flagging structures the study shows as flooded, joined to parcels for addresses, with study base elevations checked against current data (under one foot difference). Damage estimates wait on water-surface elevations, which are extracted from the study's tables.</li>
 <li><b>Boundary rationale:</b> each boundary explains what was included and why (311 complaints, drainage system extent, study exhibits), and is recorded in narrated GIS walkthroughs so the method can become a standard for future areas.</li>
 </ul>
+<figure><img src="img/pa_concerns.png" alt="Flooding concerns by cause and type"><figcaption>Flooding concerns in the GIS load table by cause tag and by what is affected. Every concern currently comes from the 2006 study as its origin; 311, CCTV and flow-monitoring evidence fields are tracked separately.</figcaption></figure>
 <h3>Example boundaries</h3>
 <div class="grid2">
 <figure><img src="img/pa1_nodes.jpg" alt="Problem area 1 boundary with model nodes"><figcaption>Problem area 1: the drawn boundary (cyan) over the study's flood extent, with structures the study shows as flooded (red), 311 points, and 2006 model nodes flagged at the 10-yr and 25-yr storms.</figcaption></figure>
@@ -171,6 +175,8 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <figure style="max-width:640px"><img src="img/grade_agreement.png" alt="Grade agreement matrix"><figcaption>Photo structural grade against the consultant's field grade for the same 380 structures. Photos tend to grade slightly better (mean difference -0.29).</figcaption></figure>
 <figure style="max-width:760px"><img src="img/coverage.png" alt="Remaining-life coverage by structure type"><figcaption>Share of rated structures, by type, whose photos support a remaining-life estimate.</figcaption></figure>
 </div>
+<figure style="max-width:760px"><img src="img/rul_compare.png" alt="Age-based vs condition-based remaining life"><figcaption>For 958 structures with both estimates, age alone puts the median at 1 year of remaining life and 404 past their assumed life; applying the condition grade gives a median of about 49 years. This is why condition evidence matters before planning replacements.</figcaption></figure>
+<figure style="max-width:760px"><img src="img/findings_top.png" alt="Most recorded findings"><figcaption>Most common findings across rated structures. Rust on cast iron hardware is recorded as an age cue but scores zero under the rubric.</figcaption></figure>
 <figure><img src="img/rating_examples.jpg" alt="Two rated structures with their scores"><figcaption>Two rated structures. Each component equals its worst finding, and the maintenance index (0 best, 100 worst) weights the components present.</figcaption></figure>
 <p class="note">Rating passes are run by an AI model against the fixed rubric; a human reviewer is the independent check and approves each production release. Agreement statistics compare photo-based structural grades with the consultant's grades for the same structures.</p>
 <p><b>Built with:</b> Python, Pillow, YAML configs, HTML review pages, Colab for the classification baseline, AI-assisted development.</p>
@@ -209,6 +215,7 @@ footer { padding:26px 0 40px; color:var(--muted); font-size:.88rem; }
 <h2>Risk scoring logic</h2>
 <p class="lead">A city-wide prioritization of aging culvert infrastructure, adopted by the client through a technical memorandum. Culverts were split into 34 analysis areas of about 20,000 linear feet each, then scored on consequence and likelihood of failure.</p>
 <figure><img src="img/scoring.png" alt="Score normalization in three stages: raw factor, capped z-score, weighted contribution"><figcaption>One factor (flood tickets per 1,000 linear feet) carried through all three stages for all 34 areas.</figcaption></figure>
+<figure style="max-width:700px"><img src="img/culvert_matrix.png" alt="34 areas on the CoF x LoF matrix"><figcaption>All 34 analysis areas placed by their consequence and likelihood ratings on the priority matrix used to set final priority.</figcaption></figure>
 <h3>Scoring steps</h3>
 <ol class="tight">
 <li><b>Density:</b> counts become rates per 1,000 linear feet of culvert, so long and short areas compare fairly: <code>(count / length) x 1000</code>.</li>
