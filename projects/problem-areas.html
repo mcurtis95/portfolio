@@ -12,7 +12,7 @@
 <p class="crumb" style="margin-top:22px"><a href="../index.html">All projects</a></p>
 <h2 style="font-size:1.8rem;margin:0">Problem area evidence trail</h2>
 <p class="lead">34 flooding problem areas, each boundary tied to pages, exhibits and water-surface tables in a 2006 study.</p>
-<div class="glance"><div><b>Role</b>Drew and documented all 34 areas</div><div><b>Context</b>Municipal capital program</div><div><b>Stack</b>ArcGIS Pro, Excel, PDF extraction</div><div><b>Outcome</b>42 concerns traced page by page to a legacy study</div></div>
+<div class="glance"><div><b>Role</b>Developed the review process; drew and documented all 34 areas</div><div><b>Context</b>Municipal capital program</div><div><b>Stack</b>ArcGIS Pro, Excel, PDF extraction</div><div><b>Outcome</b>42 concerns traced page by page to a legacy study</div></div>
 <section id="problem">
 <p class="lead">For a capital program, each flooding "problem area" needs a polygon that someone can defend later. I drew and documented 34 problem areas in one watershed and built the evidence trail behind every boundary, tying each one to the exact pages, exhibits and water-surface tables in a 2006 drainage study.</p>
 <figure><img src="../img/evidence_trail.png" alt="Evidence trail from legacy study to GIS record"></figure>
@@ -32,6 +32,24 @@
 <li><b>Boundary rationale:</b> each boundary explains what was included and why (311 complaints, drainage system extent, study exhibits), and is recorded in narrated GIS walkthroughs so the method can become a standard for future areas.</li>
 </ul>
 <figure><img src="../img/pa_concerns.png" alt="Flooding concerns by cause and type"><figcaption>Flooding concerns in the GIS load table by cause tag and by what is affected. Every concern currently comes from the 2006 study as its origin; 311, CCTV and flow-monitoring evidence fields are tracked separately.</figcaption></figure>
+<h3>Review process (December 2026)</h3>
+<p>I turned the evidence trail into a repeatable workflow for reviewing and approving each area, which I demonstrate to the team in recorded walkthroughs.</p>
+<ul class="tight">
+<li><b>Intake and approval page:</b> each area opens with its draft fields, its evidence package and an approval step, so a reviewer can see what was proposed and why before signing off.</li>
+<li><b>AI-assisted drafts, checked by hand:</b> draft field values are extracted from the study with AI assistance, then verified against the polygon and the source pages. Every change is logged with its reason. In one case the draft counted 17 flooded structures, most of them outside the drawn boundary; the verified count was 3.</li>
+<li><b>Ticket review:</b> 311 requests inside each boundary are recounted, with same-day duplicates and requests marked for removal left out.</li>
+<li><b>Consolidation:</b> areas on the same drainage system and streets are merged, with the absorbed area marked as replaced rather than deleted, so the history stays traceable.</li>
+<li><b>Level of service from model nodes:</b> the lowest storm interval at which modeled water rises above a node's critical elevation sets the area's existing level of service.</li>
+</ul>
+<h3>Node analysis rebuild</h3>
+<p>To support the level-of-service field, I rebuilt the study's existing-conditions node analysis from the consultant's original water-surface tables and floodplain exhibits.</p>
+<div class="stats">
+<div><b>227</b><small>table rows read from 7 water-surface tables</small></div>
+<div><b>138</b><small>nodes with a critical elevation, all placed</small></div>
+<div><b>200</b><small>node placements on 20 exhibits</small></div>
+<div><b>0</b><small>differences in 800 values checked against a second extraction</small></div>
+</div>
+<p class="note">Node positions are estimated from printed stationing, not surveyed. The package is a draft pending review.</p>
 <h3>Example boundaries</h3>
 <div class="grid2">
 <figure><img src="../img/pa1_nodes.jpg" alt="Problem area 1 boundary with model nodes"><figcaption>Problem area 1: the drawn boundary (cyan) over the study's flood extent, with structures the study shows as flooded (red), 311 points, and 2006 model nodes flagged at the 10-yr and 25-yr storms.</figcaption></figure>
